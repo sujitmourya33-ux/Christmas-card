@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="claude:search" content="Animated Christmas e-card. The visitor types their name once, then taps a red envelope. The flap opens and a card slides out saying Merry Christmas, their name and a warm wish. Snow falls constantly and colourful string lights twinkle. Envelope greeting card with snow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --night:#0A1A2F; --sky:#173656; --gold:#F0B94B; --snow:#F5F8FA; --cran:#A4243B;
+  --w:min(88vw,380px); --h:calc(var(--w)*.8);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;min-height:100%;overflow-x:hidden;color:var(--snow);
+  background:radial-gradient(120% 90% at 50% 0%,var(--sky),var(--night));
+  font-family:"Nunito",system-ui,sans-serif;
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+
+.lights{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:64px;z-index:2;margin:0;padding:0 2%;list-style:none;
+  display:flex;justify-content:space-between;border-top:3px solid #3a4a5c;
+}
+.lights li{width:14px;height:20px;margin-top:2px;border-radius:50%/55% 55% 45% 45%;background:currentColor;box-shadow:0 0 14px 5px currentColor;animation:tw 1.6s ease-in-out infinite;position:relative}
+.lights li:nth-child(even){margin-top:22px}
+.lights li::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:12px;background:#3a4a5c;transform:translateX(-50%)}
+.lights li:nth-child(4n+1){color:#ff4d6a}.lights li:nth-child(4n+2){color:#ffd24d;animation-delay:.4s}
+.lights li:nth-child(4n+3){color:#4dd0ff;animation-delay:.8s}.lights li:nth-child(4n){color:#6dff9a;animation-delay:1.2s}
+@keyframes tw{50%{opacity:.25;box-shadow:0 0 4px 1px currentColor}}
+
+main{
+  position:relative;z-index:4;min-height:100svh;display:flex;flex-direction:column;align-items:center;
+  gap:26px;padding:calc(var(--h)*.62 + 110px) 16px 50px;
+}
+.hint{margin:0;font-size:1.15rem;text-align:center;color:var(--gold);min-height:1.6em}
+
+.wrap{position:relative;width:var(--w);height:var(--h);perspective:900px}
+.env{position:absolute;inset:0;cursor:pointer;border-radius:8px;animation:bob 3.2s ease-in-out infinite}
+.open .env{animation:none;cursor:default}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:6px}
+.back{position:absolute;inset:0;background:#7E1A2D;border-radius:8px;z-index:1;box-shadow:0 22px 40px rgba(0,0,0,.45)}
+.pockets{position:absolute;inset:0;z-index:3;border-radius:8px;overflow:hidden}
+.pockets i{position:absolute;inset:0}
+.pl{background:#A91F37;clip-path:polygon(0 0,50% 54%,0 100%)}
+.pr{background:#A91F37;clip-path:polygon(100% 0,50% 54%,100% 100%)}
+.pb{background:#C42C45;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{
+  position:absolute;left:0;top:0;width:100%;height:62%;background:#D13650;clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:50% 0;z-index:5;transition:transform .7s ease,z-index 0s .35s;
+}
+.open .flap{transform:rotateX(180deg);z-index:0;background:#8f2236}
+.seal{
+  position:absolute;left:50%;top:57%;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:6;
+  background:radial-gradient(circle at 35% 30%,#ffe6a0,#E3A52E);display:grid;place-items:center;color:#7a4a00;font-size:1.2rem;transition:opacity .3s;
+}
+.open .seal{opacity:0}
+
+.paper{
+  position:absolute;left:5%;top:8%;width:90%;height:88%;z-index:2;border-radius:6px;background:#FBF7EF;color:#2a1d14;
+  border:2px solid var(--gold);outline:1px solid rgba(164,36,59,.35);outline-offset:-7px;
+  container-type:inline-size;padding:3% 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center;overflow:hidden;
+  transition:transform .9s .5s cubic-bezier(.3,.8,.3,1);box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+.open .paper{transform:translateY(-55%)}
+.read .paper{transform:translateY(-62%) scale(1.1);z-index:6;transition:transform .8s cubic-bezier(.3,.8,.3,1),z-index 0s}
+.t1{margin:0;font-weight:700;font-family:"Mountains of Christmas",Georgia,serif;font-weight:400;font-size:9cqw;color:var(--cran);line-height:1.2}
+.nm{margin:0;font-family:"Mountains of Christmas",Georgia,serif;font-weight:400;font-size:14cqw;line-height:1.15;word-break:break-word}
+.ms{margin:0;font-size:4.6cqw;line-height:1.5;word-break:break-word}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:.3}to{transform:scale(1);opacity:1}}
+
+.editor{display:none;width:min(94vw,420px);gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:18px;margin-top:calc(var(--h)*.05)}
+.read~.editor{display:grid;animation:pop .5s ease}
+.editor h2{margin:0;font-size:1.15rem;font-weight:600}
+label{display:grid;gap:4px;font-size:1rem}
+input,textarea{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.3);color:var(--snow);resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{font:inherit;font-weight:600;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:var(--snow);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.gate{width:min(94vw,420px);display:grid;gap:12px;background:rgba(255,255,255,.07);border:1px solid rgba(240,185,75,.6);border-radius:14px;padding:22px;text-align:center}
+.gate[hidden]{display:none}
+.gate h2{margin:0;font-family:"Mountains of Christmas",Georgia,serif;font-weight:400;font-size:1.5rem;color:var(--gold)}
+.gate p{margin:0;line-height:1.5}
+.gate .err{color:#ff9aa8;min-height:1.2em}
+.gate input,.gate textarea{font-size:1.1rem;text-align:center}
+.santa{width:20cqw;height:auto;flex:none;transform-origin:50% 100%;animation:nod 3.4s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(3deg)}}
+.deco{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:3;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.deco .tree{width:76px;height:auto;display:block}
+.bulb{animation:tw 1.8s ease-in-out infinite}
+.bulb:nth-of-type(2n){animation-delay:.5s}
+.dbells{display:flex;gap:7px;align-items:flex-start;border-top:2px solid var(--gold);padding:0 4px;margin-bottom:62px}
+.dbell{width:22px;height:auto;transform-origin:50% 0;animation:swingb 1.5s ease-in-out infinite}
+.dbell:nth-child(2){animation-delay:.6s}
+@keyframes swingb{0%,100%{transform:rotate(16deg)}50%{transform:rotate(-16deg)}}
+@media (prefers-reduced-motion:reduce){
+  .lights li,.env,.pop,.santa,.bulb,.dbell{animation:none}
+  .flap,.paper,.read .paper{transition-duration:.01s;transition-delay:0s}
+}
+</style>
+</head>
+<body>
+<ul class="lights" id="lights" aria-hidden="true"></ul>
+<div class="deco" aria-hidden="true">
+  <svg class="tree" viewBox="0 0 100 140"><polygon points="50,2 55,14 68,15 58,23 62,36 50,29 38,36 42,23 32,15 45,14" fill="#F0B94B"/><polygon points="50,22 76,62 24,62" fill="#2E8B5B"/><polygon points="50,46 86,98 14,98" fill="#247A4E"/><polygon points="50,76 96,124 4,124" fill="#1C6A42"/><rect x="44" y="124" width="12" height="14" fill="#6b4226"/><circle class="bulb" cx="50" cy="40" r="3.5" fill="#ffd966"/><circle class="bulb" cx="40" cy="58" r="3.5" fill="#ff6b81"/><circle class="bulb" cx="62" cy="60" r="3.5" fill="#6bc5ff"/><circle class="bulb" cx="34" cy="84" r="3.5" fill="#ffd966"/><circle class="bulb" cx="54" cy="88" r="3.5" fill="#ff6b81"/><circle class="bulb" cx="72" cy="90" r="3.5" fill="#6bc5ff"/><circle class="bulb" cx="26" cy="112" r="3.5" fill="#ff6b81"/><circle class="bulb" cx="48" cy="108" r="3.5" fill="#ffd966"/><circle class="bulb" cx="72" cy="114" r="3.5" fill="#ffd966"/></svg>
+  <div class="dbells"><svg class="dbell" viewBox="-24 -4 48 52"><path d="M0 0V6" stroke="#F0B94B" stroke-width="2"/><path d="M0 6C-13 6 -15 24 -19 34H19C15 24 13 6 0 6Z" fill="#F0B94B"/><rect x="-21" y="34" width="42" height="5" rx="2.5" fill="#D99A2B"/><circle cx="0" cy="43" r="4" fill="#B97A18"/></svg><svg class="dbell" viewBox="-24 -4 48 52"><path d="M0 0V6" stroke="#F0B94B" stroke-width="2"/><path d="M0 6C-13 6 -15 24 -19 34H19C15 24 13 6 0 6Z" fill="#F0B94B"/><rect x="-21" y="34" width="42" height="5" rx="2.5" fill="#D99A2B"/><circle cx="0" cy="43" r="4" fill="#B97A18"/></svg></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="app">
+  <form class="gate" id="gate" onsubmit="return false">
+    <h2>Enter your name and message</h2>
+    <p>You can set your name and message only once. After that they can’t be changed on this phone or browser.</p>
+    <input id="gName" maxlength="20" placeholder="Your name" autocomplete="off">
+    <textarea id="gMsg" rows="3" maxlength="80" aria-label="Your message">Wishing you a life filled with joy, light and lots of love.</textarea>
+    <p class="err" id="gErr" role="alert"></p>
+    <button class="btn" id="gGo" type="button">Confirm and open card</button>
+  </form>
+
+  <div class="wrap" id="wrap" hidden>
+    <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="back"></div>
+      <div class="flap"></div>
+      <div class="paper" aria-live="polite">
+        <svg class="santa" viewBox="0 0 100 80" aria-hidden="true"><path d="M24 38 Q28 8 58 7 Q72 7 76 14 Q66 20 72 38 Z" fill="#C8283F"/><circle cx="77" cy="13" r="6" fill="#fff"/><circle cx="50" cy="52" r="20" fill="#F2C9A0"/><rect x="20" y="33" width="60" height="13" rx="6.5" fill="#fff" stroke="#e6e0d6"/><path d="M28 52 Q30 80 50 78 Q70 80 72 52 Q62 62 50 60 Q38 62 28 52Z" fill="#fff" stroke="#e6e0d6"/><path d="M38 56 Q44 50 50 56 Q56 50 62 56 Q56 62 50 58 Q44 62 38 56Z" fill="#f7f7f7" stroke="#ddd"/><circle cx="42" cy="48" r="2" fill="#2a1d14"/><circle cx="58" cy="48" r="2" fill="#2a1d14"/><circle cx="37" cy="52" r="3" fill="#E58A7A" opacity=".45"/><circle cx="63" cy="52" r="3" fill="#E58A7A" opacity=".45"/><circle cx="50" cy="52" r="3.4" fill="#E58A7A"/></svg>
+        <p class="t1">Merry Christmas</p>
+        <p class="nm" id="oName"></p>
+        <p class="ms" id="oMsg">Wishing you a life filled with joy, light and lots of love.</p>
+      </div>
+      <div class="pockets"><i class="pl"></i><i class="pr"></i><i class="pb"></i></div>
+      <div class="seal" aria-hidden="true">★</div>
+    </div>
+  </div>
+  <p class="hint" id="hint" hidden>Tap the envelope to open it</p>
+
+</main>
+
+<script>
+(function(){
+  var ul=document.getElementById('lights'),h='';
+  for(var i=0;i<18;i++)h+='<li></li>';
+  ul.innerHTML=h;
+
+  var wrap=document.getElementById('wrap'),env=document.getElementById('env'),hint=document.getElementById('hint');
+  var timer;
+  function openIt(){
+    if(wrap.classList.contains('open'))return;
+    wrap.classList.add('open');hint.textContent='';
+    timer=setTimeout(function(){wrap.classList.add('read')},1500);
+  }
+  env.addEventListener('click',openIt);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openIt()}});
+
+  var gate=document.getElementById('gate'),gIn=document.getElementById('gName'),gErr=document.getElementById('gErr'),oN=document.getElementById('oName'),KEY='xmas-name';
+  var oM=document.getElementById('oMsg'),gM=document.getElementById('gMsg'),MKEY='xmas-msg';
+  function show(n,m){oN.textContent=n;if(m)oM.textContent=m;document.title='Merry Christmas '+n;gate.hidden=true;wrap.hidden=false;hint.hidden=false}
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  var savedM=null;try{savedM=localStorage.getItem(MKEY)}catch(e){}
+  if(saved){show(saved,savedM)}
+  function lock(){
+    var n=gIn.value.trim();
+    if(!n){gErr.textContent='Please enter your name first.';gIn.focus();return}
+    var m=gM.value.trim();try{localStorage.setItem(KEY,n);localStorage.setItem(MKEY,m)}catch(e){}
+    show(n,m);
+  }
+  document.getElementById('gGo').addEventListener('click',lock);
+  gIn.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lock()}});
+
+  var cv=document.getElementById('snow'),ctx=cv.getContext('2d'),W,H,fl=[];
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var k=0;k<(calm?30:110);k++)fl.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.8+.8,s:Math.random()*.9+.4,d:Math.random()*6});
+  function draw(t){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.9)';
+    fl.forEach(function(f){
+      if(!calm){f.y+=f.s;f.x+=Math.sin(t/1200+f.d)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    });
+    if(!calm)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
